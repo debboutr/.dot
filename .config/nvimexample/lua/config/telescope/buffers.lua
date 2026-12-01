@@ -39,4 +39,3 @@ buffer_searcher = function()
   }
 end
 
-vim.keymap.set('n', '<leader><leader>b', buffer_searcher, {})

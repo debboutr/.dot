@@ -16,8 +16,8 @@ HISTCONTROL=ignoreboth
 shopt -s histappend
 
 # for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
-HISTSIZE=1000
-HISTFILESIZE=2000
+HISTSIZE=-47
+HISTFILESIZE=-47
 
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.
@@ -55,6 +55,10 @@ if [ -n "$force_color_prompt" ]; then
 	color_prompt=
     fi
 fi
+
+case "$TERM" in
+    xterm-color|*-256color|xterm-ghostty) color_prompt=yes;;
+esac   
 
 if [ "$color_prompt" = yes ]; then
     PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
@@ -116,5 +120,15 @@ if ! shopt -oq posix; then
   fi
 fi
 
+if [ -d "$HOME/.local/bin" ]; then
+    PATH="$HOME/.local/bin:$PATH"
+fi   
+
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash
 [ -f ~/.local/bin/myfunctions.sh ] && source ~/.local/bin/myfunctions.sh
+
+export NVIM_APPNAME='nvimexample'
+
+if command -v tmux &> /dev/null && [ -z "$TMUX" ]; then
+  tmux attach-session -t default || tmux new-session -s default
+fi   

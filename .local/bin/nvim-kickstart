@@ -1,2 +1,2 @@
 #!/bin/sh
-exec env NVIM_APPNAME=nvim-kickstart nvim "$@"
+# exec env NVIM_APPNAME=nvim-kickstart nvim "$@"

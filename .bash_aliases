@@ -2,7 +2,7 @@ alias superlinode="ssh root@192.53.167.126"
 alias linode='ssh rickd@192.53.167.126'
 alias tinker="ssh bill@192.168.128.59"
 
-alias hostinger='ssh rikd@31.97.149.216'
+alias hostinger='ssh ricd@31.97.149.216'
 alias hostingeroot='ssh root@31.97.149.216'
 
 alias ..='cd ..'
@@ -41,7 +41,7 @@ alias build='mng migrate && mng loaddata chemreg/fixtures/* && mng runserver'
 alias ventoy='/home/rick/.local/bin/ventoy-1.0.88-linux/ventoy-1.0.88/VentoyGUI.x86_64'
 alias xo='xdg-open '
 alias rm='gio trash'
-# alias vi='nvim'
+alias vi='nvim'
 alias brm='/usr/bin/rm'
 alias drone='drone.py && ./clean.sh && rm clean.sh'
 alias edit='git edit --name-only | xargs nvim'

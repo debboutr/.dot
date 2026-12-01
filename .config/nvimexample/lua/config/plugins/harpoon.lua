@@ -44,10 +44,10 @@ return {
       vim.keymap.set("n", "<space>hh", function()
 	harpoon:list():add()
 	print("HARPOONED!")
-      end, { desc = "Harpoon It!!"})
+      end, { desc = "Harpoon It"})
       vim.keymap.set("n", "<space>hw", function()
 	harpoon.ui:toggle_quick_menu(harpoon:list(), { title = '---¡harpoon!--->' })
-      end, { desc = "Harpoon List!!"})
+      end, { desc = "Harpoon List"})
 
       local s = "asdfg"
       for i = 1, #s do

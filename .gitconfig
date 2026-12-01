@@ -15,7 +15,7 @@
 [pull]
 	ff = only
 [core]
-	pager = "bat"
+	pager = "batcat"
 	editor = vim
 [alias]
     ls = !sh -c \"git log --oneline -n ${1:-13}\" -

@@ -25,7 +25,17 @@ vim.g.maplocalleader = "\\"
 require("lazy").setup({
 	spec = {
 		-- import your plugins
-		{ "folke/tokyonight.nvim", config = function () vim.cmd.colorscheme "tokyonight" end },
+		{ "folke/tokyonight.nvim", config = function () vim.cmd.colorscheme "tokyonight-storm" end },
 		{ import = "config.plugins" },
 	},
 })
+
+--[[
+colorscheme tokyonight
+
+" There are also colorschemes for the different styles.
+colorscheme tokyonight-night
+colorscheme tokyonight-storm
+colorscheme tokyonight-day
+colorscheme tokyonight-moon
+]]--

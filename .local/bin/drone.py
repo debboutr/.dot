@@ -1,4 +1,4 @@
-#! /home/rick/.venv/bin/python3
+#! /usr/bin/python3
 
 """
 ffmpeg -i DJI_0007.MP4 -c:v h264_nvenc -rc:v vbr -b:v 10M -vf "scale=1920:1080" -r 30 -c:a aac -b:a 128k -movflags +faststart fromffmpeg.mp4
