@@ -1,9 +1,12 @@
 background-opacity = 0.8
 background-blur = 10   
 app-notifications = no-clipboard-copy
-window-decoration = none
+# window-decoration = none
 background-opacity = 0.8
 clipboard-read = allow
 resize-overlay = never
 theme = Paraiso Dark
+# what does this do?
 font-feature = -calt
+# font-family = FiraSans
+# font-size = 14   

@@ -127,8 +127,10 @@ fi
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash
 [ -f ~/.local/bin/myfunctions.sh ] && source ~/.local/bin/myfunctions.sh
 
-export NVIM_APPNAME='nvimexample'
+# export NVIM_APPNAME='nvimexample'
+# export NVIM_APPNAME='kick'
 
 if command -v tmux &> /dev/null && [ -z "$TMUX" ]; then
   tmux attach-session -t default || tmux new-session -s default
 fi   
+export PATH=~/.local/.npm-packages/bin:$PATH   
