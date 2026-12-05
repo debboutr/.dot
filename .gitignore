@@ -2,3 +2,4 @@
 .docker/
 
 .local/bin/duckdb
+.config/zsh/plugins
