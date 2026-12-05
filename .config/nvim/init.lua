@@ -116,6 +116,10 @@ vim.keymap.set("n", "k", function()
 	return vim.v.count == 0 and "gk" or "k"
 end, { expr = true, silent = true, desc = "Up (wrap-aware)" })
 
+-- vim.keymap.set('n', "<leader>co", function()
+--     vim.b.completion = false
+--   end, { desc = "turn off completion"})
+
 -- on <Esc> rather than <leader>c, which made <leader>ca (code action) wait for a second key
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR><Esc>", { desc = "Clear search highlights" })
 
@@ -267,28 +271,30 @@ vim.api.nvim_create_autocmd("PackChanged", {
 	end,
 })
 
+local function gh(repo) return 'https://github.com/' .. repo end
 vim.pack.add({
-	"https://www.github.com/echasnovski/mini.nvim",
-	"https://github.com/nvim-lualine/lualine.nvim",
-	"https://www.github.com/ibhagwan/fzf-lua",
-	"https://www.github.com/nvim-tree/nvim-tree.lua",
+	gh "echasnovski/mini.nvim",
+	gh "nvim-lualine/lualine.nvim",
+	gh "ibhagwan/fzf-lua",
+	gh "nvim-tree/nvim-tree.lua",
+  { src = gh 'vimwiki/vimwiki', version = 'dev' },
 	{
-		src = "https://github.com/nvim-treesitter/nvim-treesitter",
+		src = gh "nvim-treesitter/nvim-treesitter",
 		version = "main",
 	},
-	"https://github.com/JoosepAlviste/nvim-ts-context-commentstring",
+	gh "JoosepAlviste/nvim-ts-context-commentstring",
 	-- Language Server Protocols
-	"https://www.github.com/neovim/nvim-lspconfig",
-	"https://github.com/mason-org/mason.nvim",
-	"https://github.com/creativenull/efmls-configs-nvim",
+	gh "neovim/nvim-lspconfig",
+	gh "mason-org/mason.nvim",
+	gh "creativenull/efmls-configs-nvim",
 	{
 		-- Pinned to v1 until v2 released
-		src = "https://github.com/saghen/blink.cmp",
+		src = gh "saghen/blink.cmp",
 		version = vim.version.range("1.*"),
 	},
-	-- "https://github.com/obsidian-nvim/obsidian.nvim",
-	-- "https://github.com/mrcjkb/rustaceanvim",
-	"https://github.com/christoomey/vim-tmux-navigator",
+	-- gh "obsidian-nvim/obsidian.nvim",
+	-- gh "mrcjkb/rustaceanvim",
+	gh "christoomey/vim-tmux-navigator",
 })
 
 -- ============================================================================
@@ -451,6 +457,9 @@ end, { desc = "Toggle NvimTree" })
 -- no require("fzf-lua").setup({}): it is optional with default options, and skipping it
 -- means fzf-lua only loads (~13ms) the first time one of the keys below is used
 
+vim.keymap.set("n", "<leader>fk", function()
+	require("fzf-lua").keymaps()
+end, { desc = "FZF Keymaps" })
 vim.keymap.set("n", "<leader>ff", function()
 	require("fzf-lua").files()
 end, { desc = "FZF Files" })
