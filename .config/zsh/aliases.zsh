@@ -1,3 +1,5 @@
+alias c="clear"
+
 # Better ls
 alias ls='eza --icons auto'
 
@@ -60,7 +62,9 @@ alias vi='nvim'
 
 alias glog='PAGER="less -F -X" git log'                              # -F quit if one screen, -X no clear on exit
 alias gadog='PAGER="less -F -X" git log --all --decorate --oneline --graph'
-alias dotfiles='git --git-dir=$HOME/.dot --work-tree=$HOME'
+
+# i don't have a bare repository?
+# alias dotfiles='git --git-dir=$HOME/.dot/.git --work-tree=$HOME'
 
 # =========================================================
 # Video

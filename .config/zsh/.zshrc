@@ -124,6 +124,9 @@ source "$ZDOTDIR/plugins.zsh"
 # Prompt/theme
 source "$ZDOTDIR/prompt.zsh"
 
+# Auto-enter into tmux on startup
+source "$ZDOTDIR/tmux.zsh"
+
 
 # =========================================================
 # User Custom Configurations
