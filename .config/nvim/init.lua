@@ -1,7 +1,6 @@
 vim.opt.termguicolors = true
 
 -- installed early so it's available before colorscheme() runs below
--- (the rest of the plugin list is installed further down, near PLUGINS)
 vim.pack.add({ "https://github.com/savq/melange-nvim" })
 
 vim.opt.background = "dark" -- set to "light" for the light variant
@@ -107,6 +106,7 @@ vim.opt.maxmempattern = 20000 -- increase max memory
 -- ============================================================================
 vim.g.mapleader = " " -- space for leader
 vim.g.maplocalleader = " " -- space for localleader
+vim.g.netrw_bufsettings = 'noma nomod nu rnu nowrap ro nobl'
 
 -- better movement in wrapped text
 vim.keymap.set("n", "j", function()
@@ -146,6 +146,7 @@ vim.keymap.set("v", "<", "<gv", { desc = "Indent left and reselect" })
 vim.keymap.set("v", ">", ">gv", { desc = "Indent right and reselect" })
 
 vim.keymap.set("n", "J", "mzJ`z", { desc = "Join lines and keep cursor position" })
+vim.keymap.set("n", "<leader>fd", ":Ex<CR>", { desc = "Open netrw" })
 
 vim.keymap.set("n", "<leader>pa", function() -- show file path
 	local path = vim.fn.expand("%:p")
