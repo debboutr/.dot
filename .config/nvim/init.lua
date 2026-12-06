@@ -119,10 +119,6 @@ vim.keymap.set("n", "k", function()
 	return vim.v.count == 0 and "gk" or "k"
 end, { expr = true, silent = true, desc = "Up (wrap-aware)" })
 
--- vim.keymap.set('n', "<leader>co", function()
---     vim.b.completion = false
---   end, { desc = "turn off completion"})
-
 -- on <Esc> rather than <leader>c, which made <leader>ca (code action) wait for a second key
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR><Esc>", { desc = "Clear search highlights" })
 
@@ -469,9 +465,12 @@ require("mini.clue").setup({
 	},
 	clues = {
 		require("mini.clue").gen_clues.builtin_completion(),
+		{ mode = "n", keys = "<Leader>w", desc = "+Vimwiki" },
 	},
 })
-
+vim.keymap.set("n", "<Leader>ww", "<cmd>VimwikiIndex<CR>", { desc = "Open VimWiki Index" })
+vim.keymap.set("n", "<Leader>wi", "<cmd>VimwikiDiaryIndex<CR>", { desc = "Open VimWiki Diary Index" })
+vim.keymap.set("n", "<Leader>w<Leader>w", "<cmd>VimwikiMakeDiaryNote<CR>", { desc = "Make Diary Note" })
 -- restore buffers/window layout per-project on relaunch:
 -- `nvim` with no file arguments restores the last session for the current directory,
 -- and the session is saved on exit. Sessions live in stdpath("data")/session, not in projects.
