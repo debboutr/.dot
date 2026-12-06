@@ -295,8 +295,6 @@ vim.pack.add({
 		src = gh("saghen/blink.cmp"),
 		version = vim.version.range("1.*"),
 	},
-	-- gh "obsidian-nvim/obsidian.nvim",
-	-- gh "mrcjkb/rustaceanvim",
 	gh("christoomey/vim-tmux-navigator"),
 })
 
@@ -364,83 +362,6 @@ setup_treesitter()
 require("ts_context_commentstring").setup({
 	enable_autocmd = false,
 })
---
--- -- returns nil on unknown systems so obsidian is skipped instead of erroring out of the whole config
--- local function get_notes_path()
--- 	local f = io.open("/etc/os-release", "r")
--- 	local os_release = f and f:read("*a") or ""
--- 	if f then
--- 		f:close()
--- 	end
--- 	if os_release:match("Artix") then
--- 		return vim.fn.expand("~/Documents/Notes")
--- 	elseif os_release:match("Ubuntu") then
--- 		-- WSL: find the Notes folder under whichever Windows user has one (no hard-coded username)
--- 		return vim.fn.glob("/mnt/c/Users/*/Documents/Notes", false, true)[1]
--- 	end
--- 	return nil
--- end
---
--- -- obsidian.nvim is lazy-loaded (it was ~20ms of every startup): it is set up the first
--- -- time a markdown buffer opens or a <leader>n* key is pressed. Returns false if unavailable.
--- local obsidian_loaded = false
--- local function load_obsidian()
--- 	if obsidian_loaded then
--- 		return true
--- 	end
--- 	local notes_path = get_notes_path()
--- 	if not notes_path then
--- 		vim.notify("obsidian.nvim: no Notes folder found for this system, skipping", vim.log.levels.WARN)
--- 		return false
--- 	end
---
--- 	require("obsidian").setup({
--- 		legacy_commands = false,
--- 		workspaces = { { name = "Notes", path = notes_path } },
--- 		picker = { name = "fzf-lua" },
--- 	})
--- 	obsidian_loaded = true
---
--- 	-- obsidian attaches to markdown buffers via its own FileType/BufEnter autocmds, which were
--- 	-- created just now and so missed buffers that are already open: replay them for those.
--- 	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
--- 		if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].filetype == "markdown" then
--- 			vim.api.nvim_exec_autocmds("FileType", { group = "obsidian_setup", buffer = buf, modeline = false })
--- 			vim.api.nvim_buf_call(buf, function()
--- 				vim.api.nvim_exec_autocmds("BufEnter", { group = "obsidian_setup", buffer = buf, modeline = false })
--- 			end)
--- 		end
--- 	end
--- 	return true
--- end
---
--- vim.api.nvim_create_autocmd("FileType", {
--- 	group = augroup,
--- 	pattern = "markdown",
--- 	once = true,
--- 	callback = function()
--- 		vim.schedule(load_obsidian) -- after the buffer has finished loading
--- 	end,
--- })
---
--- -- each <leader>n* key loads obsidian first, then runs the command
--- local function obsidian_cmd(...)
--- 	local cmds = { ... }
--- 	return function()
--- 		if load_obsidian() then
--- 			for _, c in ipairs(cmds) do
--- 				vim.cmd(c)
--- 			end
--- 		end
--- 	end
--- end
---
--- -- "workspace Notes" switches by name (synchronous), so no fixed delay is needed before "new"
--- vim.keymap.set("n", "<leader>nn", obsidian_cmd("Obsidian workspace Notes", "Obsidian new"), { desc = "New note" })
--- vim.keymap.set("n", "<leader>nf", obsidian_cmd("Obsidian quick_switch"), { desc = "Find note" })
--- vim.keymap.set("n", "<leader>ns", obsidian_cmd("Obsidian search"), { desc = "Search notes" })
--- vim.keymap.set("n", "<leader>nt", obsidian_cmd("Obsidian today"), { desc = "Today's daily note" })
--- vim.keymap.set("n", "<leader>nw", obsidian_cmd("Obsidian workspace"), { desc = "Switch workspace" })
 
 require("nvim-tree").setup({
 	view = {
@@ -815,12 +736,6 @@ vim.lsp.config("tailwindcss", {
 	end,
 })
 
--- vim.g.rustaceanvim = {
--- 	server = {
--- 		capabilities = blink.get_lsp_capabilities(),
--- 	},
--- }
---
 do
 	local stylua = require("efmls-configs.formatters.stylua")
 
