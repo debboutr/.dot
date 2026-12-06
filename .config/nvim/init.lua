@@ -1,10 +1,13 @@
+local function gh(repo)
+	return "https://github.com/" .. repo
+end
 vim.opt.termguicolors = true
 
 -- installed early so it's available before colorscheme() runs below
-vim.pack.add({ "https://github.com/savq/melange-nvim" })
+vim.pack.add({ gh("folke/tokyonight.nvim") })
 
 vim.opt.background = "dark" -- set to "light" for the light variant
-vim.cmd.colorscheme("melange")
+vim.cmd.colorscheme("tokyonight")
 
 local function set_transparent() -- set UI component to transparent
 	local groups = {
@@ -106,7 +109,7 @@ vim.opt.maxmempattern = 20000 -- increase max memory
 -- ============================================================================
 vim.g.mapleader = " " -- space for leader
 vim.g.maplocalleader = " " -- space for localleader
-vim.g.netrw_bufsettings = 'noma nomod nu rnu nowrap ro nobl'
+vim.g.netrw_bufsettings = "noma nomod nu rnu nowrap ro nobl"
 
 -- better movement in wrapped text
 vim.keymap.set("n", "j", function()
@@ -271,30 +274,30 @@ vim.api.nvim_create_autocmd("PackChanged", {
 	end,
 })
 
-local function gh(repo) return 'https://github.com/' .. repo end
 vim.pack.add({
-	gh "echasnovski/mini.nvim",
-	gh "nvim-lualine/lualine.nvim",
-	gh "ibhagwan/fzf-lua",
-	gh "nvim-tree/nvim-tree.lua",
-  { src = gh 'vimwiki/vimwiki', version = 'dev' },
+	gh("echasnovski/mini.nvim"),
+	gh("ibhagwan/fzf-lua"),
+	gh("nvim-lualine/lualine.nvim"),
+	gh("nvim-tree/nvim-tree.lua"),
+	gh("nvim-tree/nvim-web-devicons"),
+	{ src = gh("vimwiki/vimwiki"), version = "dev" },
 	{
-		src = gh "nvim-treesitter/nvim-treesitter",
+		src = gh("nvim-treesitter/nvim-treesitter"),
 		version = "main",
 	},
-	gh "JoosepAlviste/nvim-ts-context-commentstring",
+	gh("JoosepAlviste/nvim-ts-context-commentstring"),
 	-- Language Server Protocols
-	gh "neovim/nvim-lspconfig",
-	gh "mason-org/mason.nvim",
-	gh "creativenull/efmls-configs-nvim",
+	gh("neovim/nvim-lspconfig"),
+	gh("mason-org/mason.nvim"),
+	gh("creativenull/efmls-configs-nvim"),
 	{
 		-- Pinned to v1 until v2 released
-		src = gh "saghen/blink.cmp",
+		src = gh("saghen/blink.cmp"),
 		version = vim.version.range("1.*"),
 	},
 	-- gh "obsidian-nvim/obsidian.nvim",
 	-- gh "mrcjkb/rustaceanvim",
-	gh "christoomey/vim-tmux-navigator",
+	gh("christoomey/vim-tmux-navigator"),
 })
 
 -- ============================================================================
@@ -501,7 +504,7 @@ require("mini.icons").setup({})
 -- groups (no dedicated melange lualine theme exists, so this generates one)
 require("lualine").setup({
 	options = {
-		theme = "melange", -- melange-nvim ships a dedicated lualine theme
+		theme = "auto", -- melange-nvim ships a dedicated lualine theme
 		icons_enabled = true,
 		component_separators = { left = "", right = "" },
 		section_separators = { left = "", right = "" },
@@ -761,7 +764,7 @@ blink.setup({
 	completion = {
 		menu = {
 			auto_show = function()
-				return vim.bo.filetype ~= "markdown"
+				return vim.bo.filetype ~= "vimwiki"
 			end,
 		},
 	},

@@ -7,6 +7,6 @@ resize-overlay = never
 theme = Paraiso Dark
 # what does this do?
 # font-feature = -calt
-font-family = "Ubuntu Mono Regular"
-# font-size = 14
+font-family = "JetBrainsMono Nerd Font"
+font-size = 14
 
