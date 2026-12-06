@@ -500,11 +500,9 @@ require("mini.bufremove").setup({})
 require("mini.notify").setup({})
 require("mini.icons").setup({})
 
--- statusline: theme "auto" pulls colors straight from melange's highlight
--- groups (no dedicated melange lualine theme exists, so this generates one)
 require("lualine").setup({
 	options = {
-		theme = "auto", -- melange-nvim ships a dedicated lualine theme
+		theme = "auto",
 		icons_enabled = true,
 		component_separators = { left = "", right = "" },
 		section_separators = { left = "", right = "" },
@@ -861,6 +859,7 @@ do
 			"markdown",
 			"python",
 			"sh",
+			"zsh",
 			"typescript",
 			"typescriptreact",
 			"vue",
@@ -883,6 +882,7 @@ do
 				markdown = { prettier_d },
 				python = { ruff_lint, ruff_format },
 				sh = { shellcheck, shfmt },
+				zsh = { shellcheck, shfmt },
 				typescript = { eslint_d, prettier_d },
 				typescriptreact = { eslint_d, prettier_d },
 				vue = { eslint_d, prettier_d },
