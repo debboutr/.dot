@@ -10,6 +10,7 @@ format = "[$symbol](#blue) "
 
 [os.symbols]
 Ubuntu  = "󰕈"
+Pop    = "󰣇"
 Artix   = "󰣇"
 Arch    = "󰣇"
 CachyOS = "󰣇"

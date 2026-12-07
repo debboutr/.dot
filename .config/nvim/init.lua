@@ -46,10 +46,12 @@ vim.api.nvim_create_autocmd("ColorScheme", { callback = set_transparent })
 -- ============================================================================
 vim.opt.number = true -- line number
 vim.opt.relativenumber = true -- relative line numbers
-vim.opt.cursorline = true -- highlight current line
-vim.opt.wrap = false -- do not wrap lines by default
+-- vim.opt.cursorline = true -- highlight current line
+vim.opt.wrap = true -- wrap lines by default
 vim.opt.scrolloff = 10 -- keep 10 lines above/below cursor
 vim.opt.sidescrolloff = 10 -- keep 10 lines to left/right of cursor
+vim.opt.textwidth = 80
+-- vim.opt.formatoptions:append("t")
 
 vim.opt.tabstop = 2 -- tabwidth
 vim.opt.shiftwidth = 2 -- indent width
@@ -87,8 +89,7 @@ vim.opt.path:append("**") -- include subdirs in search
 vim.opt.mouse = "a" -- enable mouse support
 vim.opt.clipboard:append("unnamedplus") -- use system clipboard
 
-vim.opt.guicursor =
-	"n-v-c:block,i-ci-ve:block,r-cr:hor20,o:hor50,a:blinkwait700-blinkoff400-blinkon250-Cursor/lCursor,sm:block-blinkwait175-blinkoff150-blinkon175" -- cursor blinking and settings
+vim.opt.guicursor = "n-v-c:block,i-ci-ve:ver25,r-cr:hor20,o:hor50" -- cursor NO blinking and settings
 
 -- Folding: requires treesitter available at runtime; safe fallback if not
 vim.opt.foldmethod = "expr" -- use expression for folding
@@ -428,7 +429,7 @@ require("lualine").setup({
 	sections = {
 		lualine_a = { "mode" },
 		lualine_b = { { "branch", icon = "\u{e725}" } }, -- nf-dev-git_branch
-		lualine_c = { { "filename", path = 0 } },
+		lualine_c = { { "filename", path = 3 } },
 		lualine_x = {
 			function()
 				local size = vim.fn.getfsize(vim.fn.expand("%"))
