@@ -1,4 +1,5 @@
 .config/nvim/plugin
+.config/nvimexample.bak
 .docker/
 
 .local/bin/duckdb

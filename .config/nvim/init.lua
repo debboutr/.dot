@@ -908,3 +908,60 @@ vim.keymap.set("t", "<C-q>", function()
 		terminal_state.is_open = false
 	end
 end, { noremap = true, silent = true, desc = "Close floating terminal" })
+
+P = function(v)
+	-- GTK! this can only print a single table!
+	-- you can also use it w/o the call solely on a line, IT RETURNS!!
+	print(vim.inspect(v))
+	return v
+end
+
+local term_buf_id
+
+vim.keymap.set("n", "<space>st", function()
+	vim.cmd.vnew()
+	vim.cmd.term()
+	vim.cmd.wincmd("L")
+	term_buf_id = vim.bo.channel
+	vim.fn.feedkeys("L", "n")
+	vim.fn.chansend(term_buf_id, {
+		"/home/rick/.venv/bin/ipython\r\n%clear\r\n",
+	})
+	vim.fn.feedkeys(":wincmd h\r\n", "n")
+end)
+
+vim.keymap.set("n", "<space>rr", function()
+	local line = vim.api.nvim_get_current_line()
+	vim.fn.chansend(term_buf_id, { line .. "\r\n" })
+end, { desc = "" })
+
+vim.keymap.set("v", "<leader>rr", function()
+	local start = vim.fn.getpos("v") -- end of visual region
+	local stop = vim.fn.getpos(".") -- where the cursor is
+	if stop[2] < start[2] then
+		start, stop = stop, start
+	end
+	-- apply the length of the last line for the
+	-- column value to the end of the line
+	local end_last_line = vim.fn.getline(stop[2])
+	if not (#end_last_line == 0) then
+		stop[3] = #end_last_line
+	end
+	local lines = vim.fn.getregion(start, stop, { type = "V" })
+	for _, line in pairs(lines) do
+		local code = line:gsub("^%s*", "")
+		vim.fn.chansend(term_buf_id, { code .. "\r" })
+	end
+	-- this is for the end of a func def, where the first char
+	-- offset is different than the last, imagine you're
+	-- entering it in the console, you would need and extra <CR>
+	-- |/\S|	\S	\S	non-whitespace character; opposite of \s
+	local start_space = vim.fn.match(lines[0], "\\S")
+	local stop_space = vim.fn.match(lines[#lines], "\\S")
+	if start_space ~= stop_space then
+		vim.fn.chansend(term_buf_id, { "\r\n" })
+	end
+end, { desc = "run python from visual mode!" })
+
+vim.keymap.set("n", "<leader>x", ":.lua<CR>", { desc = "execute lua" })
+vim.keymap.set("v", "<leader>x", ":lua<CR>", { desc = "execute lua in visual" })
