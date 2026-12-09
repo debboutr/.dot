@@ -5,8 +5,8 @@ window-decoration = none
 clipboard-read = allow
 resize-overlay = never
 theme = Paraiso Dark
-# what does this do?
-# font-feature = -calt
 font-family = "JetBrainsMono Nerd Font"
-font-size = 14
+font-size = 12
+# font-feature makes the ligatures (==,>=,<=, =>, <==) go away
+font-feature = -calt
 

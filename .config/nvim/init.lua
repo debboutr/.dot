@@ -48,10 +48,17 @@ vim.opt.number = true -- line number
 vim.opt.relativenumber = true -- relative line numbers
 -- vim.opt.cursorline = true -- highlight current line
 vim.opt.wrap = true -- wrap lines by default
-vim.opt.scrolloff = 10 -- keep 10 lines above/below cursor
+vim.opt.scrolloff = 4 -- keep 10 lines above/below cursor
 vim.opt.sidescrolloff = 10 -- keep 10 lines to left/right of cursor
 vim.opt.textwidth = 80
 -- vim.opt.formatoptions:append("t")
+
+vim.api.nvim_set_hl(0, "VimwikiTodo", {
+	fg = "#9BC700",
+	bg = "#422500",
+	bold = true,
+	italic = false,
+})
 
 vim.opt.tabstop = 2 -- tabwidth
 vim.opt.shiftwidth = 2 -- indent width
@@ -380,25 +387,31 @@ end, { desc = "Toggle NvimTree" })
 
 vim.keymap.set("n", "<leader>fk", function()
 	require("fzf-lua").keymaps()
-end, { desc = "FZF Keymaps" })
+end, { desc = "Keymaps" })
 vim.keymap.set("n", "<leader>ff", function()
 	require("fzf-lua").files()
-end, { desc = "FZF Files" })
+end, { desc = "Files" })
+vim.keymap.set("n", "<leader>fp", function()
+	require("fzf-lua").files({ cwd = vim.fn.stdpath("data") .. "/site/pack/core/opt" })
+end, { desc = "Plugin Directories" })
+vim.keymap.set("n", "<leader>fc", function()
+	require("fzf-lua").files({ cwd = vim.fn.stdpath("config") })
+end, { desc = "CONFIG Files" })
 vim.keymap.set("n", "<leader>fg", function()
 	require("fzf-lua").live_grep()
-end, { desc = "FZF Live Grep" })
+end, { desc = "Live Grep" })
 vim.keymap.set("n", "<leader>fb", function()
 	require("fzf-lua").buffers()
-end, { desc = "FZF Buffers" })
+end, { desc = "Buffers" })
 vim.keymap.set("n", "<leader>fh", function()
 	require("fzf-lua").help_tags()
-end, { desc = "FZF Help Tags" })
+end, { desc = "Help Tags" })
 vim.keymap.set("n", "<leader>fx", function()
 	require("fzf-lua").diagnostics_document()
-end, { desc = "FZF Diagnostics Document" })
+end, { desc = "Diagnostics Document" })
 vim.keymap.set("n", "<leader>fX", function()
 	require("fzf-lua").diagnostics_workspace()
-end, { desc = "FZF Diagnostics Workspace" })
+end, { desc = "Diagnostics Workspace" })
 
 require("mini.ai").setup({})
 require("mini.comment").setup({
@@ -916,9 +929,14 @@ P = function(v)
 	return v
 end
 
+vim.keymap.set("n", "<space>cd", function()
+	local dir = vim.fn.expand("%:p:h")
+	vim.cmd("cd " .. dir)
+end, { desc = "cd into this files directory" })
+
 local term_buf_id
 
-vim.keymap.set("n", "<space>st", function()
+vim.keymap.set("n", "<leader>st", function()
 	vim.cmd.vnew()
 	vim.cmd.term()
 	vim.cmd.wincmd("L")
@@ -930,7 +948,7 @@ vim.keymap.set("n", "<space>st", function()
 	vim.fn.feedkeys(":wincmd h\r\n", "n")
 end)
 
-vim.keymap.set("n", "<space>rr", function()
+vim.keymap.set("n", "<leader>rr", function()
 	local line = vim.api.nvim_get_current_line()
 	vim.fn.chansend(term_buf_id, { line .. "\r\n" })
 end, { desc = "" })
