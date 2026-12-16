@@ -1,3 +1,4 @@
+diary/
 .config/nvim/plugin
 .config/nvimexample.bak
 .docker/
