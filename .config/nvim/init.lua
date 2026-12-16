@@ -127,6 +127,8 @@ vim.keymap.set("n", "k", function()
 	return vim.v.count == 0 and "gk" or "k"
 end, { expr = true, silent = true, desc = "Up (wrap-aware)" })
 
+-- vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Replace word cursor is on globally" })
+
 -- on <Esc> rather than <leader>c, which made <leader>ca (code action) wait for a second key
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR><Esc>", { desc = "Clear search highlights" })
 
@@ -165,10 +167,15 @@ vim.keymap.set("n", "<leader>pa", function() -- show file path
 	print("file:", path)
 end, { desc = "Copy full file path" })
 
+-- Safely load the built-in undotree plugin
+pcall(vim.cmd.packadd, "nvim.undotree")
+vim.keymap.set("n", "<leader>u", function()
+	require("undotree").open({ command = "topleft 30vnew" })
+end, { desc = "Toggle undo tree" })
 -- toggle diagnostics
-vim.keymap.set("n", "<leader>ud", function()
-	vim.diagnostic.enable(not vim.diagnostic.is_enabled())
-end, { desc = "Toggle diagnostics" })
+-- vim.keymap.set("n", "<leader>ud", function()
+-- 	vim.diagnostic.enable(not vim.diagnostic.is_enabled())
+-- end, { desc = "Toggle diagnostics" })
 
 -- ============================================================================
 -- AUTOCMDS
