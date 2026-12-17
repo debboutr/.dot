@@ -703,13 +703,29 @@ blink.setup({
 	completion = {
 		menu = {
 			auto_show = function()
+				-- don't show in vimwiki files!
 				return vim.bo.filetype ~= "vimwiki"
 			end,
 		},
 	},
 	-- signature help while typing function calls (was previously unset)
 	signature = { enabled = true },
-	sources = { default = { "lsp", "path", "buffer", "snippets" } },
+	sources = {
+		default = { "lsp", "path", "buffer", "snippets", "omni" },
+		providers = {
+			buffer = {
+				opts = {
+					-- all loaded buffers (recommended: filter to "normal" buffers)
+					-- would only show for current buffer before this.
+					get_bufnrs = function()
+						return vim.tbl_filter(function(bufnr)
+							return vim.bo[bufnr].buftype == ""
+						end, vim.api.nvim_list_bufs())
+					end,
+				},
+			},
+		},
+	},
 	-- snippets now use blink's native engine — LuaSnip dependency removed
 	fuzzy = {
 		implementation = "prefer_rust",
