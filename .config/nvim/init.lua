@@ -50,7 +50,7 @@ vim.opt.relativenumber = true -- relative line numbers
 vim.opt.wrap = true -- wrap lines by default
 vim.opt.scrolloff = 4 -- keep 10 lines above/below cursor
 vim.opt.sidescrolloff = 10 -- keep 10 lines to left/right of cursor
-vim.opt.textwidth = 80
+-- vim.opt.textwidth = 80
 -- vim.opt.formatoptions:append("t")
 
 vim.api.nvim_set_hl(0, "VimwikiTodo", {
@@ -307,6 +307,7 @@ vim.pack.add({
 		version = vim.version.range("1.*"),
 	},
 	gh("christoomey/vim-tmux-navigator"),
+	gh("allaman/emoji.nvim"),
 })
 
 -- ============================================================================
@@ -391,6 +392,9 @@ end, { desc = "Toggle NvimTree" })
 
 -- no require("fzf-lua").setup({}): it is optional with default options, and skipping it
 -- means fzf-lua only loads (~13ms) the first time one of the keys below is used
+require("fzf-lua").setup({
+	require("fzf-lua").register_ui_select(),
+})
 
 vim.keymap.set("n", "<leader>fk", function()
 	require("fzf-lua").keymaps()
@@ -401,6 +405,7 @@ end, { desc = "Files" })
 vim.keymap.set("n", "<leader>fp", function()
 	require("fzf-lua").files({ cwd = vim.fn.stdpath("data") .. "/site/pack/core/opt" })
 end, { desc = "Plugin Directories" })
+vim.keymap.set("n", "<leader>fe", "<cmd>Emoji<CR>", { desc = "Emojis" })
 vim.keymap.set("n", "<leader>fc", function()
 	require("fzf-lua").files({ cwd = vim.fn.stdpath("config") })
 end, { desc = "CONFIG Files" })
@@ -711,7 +716,7 @@ blink.setup({
 	-- signature help while typing function calls (was previously unset)
 	signature = { enabled = true },
 	sources = {
-		default = { "lsp", "path", "buffer", "snippets", "omni" },
+		default = { "lsp", "path", "buffer", "snippets" },
 		providers = {
 			buffer = {
 				opts = {

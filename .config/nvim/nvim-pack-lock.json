@@ -9,6 +9,10 @@
       "rev": "f145a2e8212a195d44c1430e76cbc96efb0afb08",
       "src": "https://github.com/creativenull/efmls-configs-nvim"
     },
+    "emoji.nvim": {
+      "rev": "9a7b748db5c7531a52eb975bcedcc00e66ec6370",
+      "src": "https://github.com/allaman/emoji.nvim"
+    },
     "fzf-lua": {
       "rev": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf",
       "src": "https://www.github.com/ibhagwan/fzf-lua"
@@ -53,6 +57,10 @@
     "tokyonight.nvim": {
       "rev": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
       "src": "https://github.com/folke/tokyonight.nvim"
+    },
+    "vim-moonfly-colors": {
+      "rev": "2c883835f5b7b380a0a9e80695c420f7efebdfe4",
+      "src": "https://github.com/bluz71/vim-moonfly-colors"
     },
     "vim-tmux-navigator": {
       "rev": "fb217852efb294a50a10507fc8d53709696b6e23",
